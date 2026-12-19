@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdRadar — Meta Ad Library Spy, Winner Filter &amp; Free AI Ad Hook Analyzer</title>
+  <meta name="description" content="Download Meta Ad Library images, MP4s &amp; copy in 1 click. Spot 14d+/30d+ winning ads, save a local swipe file, and turn any ad into 3 scripts with your own AI key. No login. 100% local-first.">
+  <meta name="keywords" content="meta ad library, facebook ad library, winning ads, ad spy tool, ad hook analyzer, ad script generator, adlibnote alternative, foreplay alternative">
+  <link rel="canonical" href="https://adradar.my99lover.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adradar.my99lover.workers.dev/">
+  <meta property="og:site_name" content="AdRadar">
+  <meta property="og:title" content="AdRadar — Meta Ad Library Spy, Winner Filter &amp; Free AI Hook Analyzer">
+  <meta property="og:description" content="1-click ad downloads, 14d+/30d+ winner badges, local swipe file + CSV/JSON export, and a free BYOK AI hook &amp; script analyzer. No login required.">
+  <meta property="og:image" content="https://adradar.my99lover.workers.dev/img/screenshot-1-adlibrary.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AdRadar — Meta Ad Library Spy &amp; Free AI Hook Analyzer">
+  <meta name="twitter:description" content="Download any Meta ad in 1 click. Spot winners. Turn winning copy into 3 scripts with your own AI key.">
+  <meta name="twitter:image" content="https://adradar.my99lover.workers.dev/img/screenshot-1-adlibrary.png">
+  <meta name="author" content="SebitLab">
+  <link rel="icon" type="image/png" href="/img/icon32.png">
+  <link rel="apple-touch-icon" href="/img/icon128.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AdRadar — Meta Ad Library Spy, Winner Filter & AI Hook Analyzer",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Chrome, Edge",
+    "description": "Local-first Meta Ad Library extension: 1-click download of ad images, MP4s and copy, 14d+/30d+ winner badges, runtime filter, local swipe file with CSV/JSON export, and a BYOK AI hook & script analyzer.",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
+      { "@type": "Offer", "price": "29", "priceCurrency": "USD", "name": "AdRadar Pro (one-time license)" }
+    ],
+    "url": "https://adradar.my99lover.workers.dev/",
+    "publisher": { "@type": "Organization", "name": "SebitLab" }
+  }
+  </script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <img src="/img/icon48.png" alt="AdRadar" width="30" height="30">
+      <span class="brand-name">AdRadar</span>
+      <span class="brand-sub">Meta Ad Library Spy</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#analyzer">Free Analyzer</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/my99lover-design/adradar-meta-ad-spy" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <a class="btn primary" href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Get Pro — $29</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Local-first Meta Ad Library toolkit · No login required</div>
+      <h1>Spy on your competitors' Meta ads — <span class="grad">without the $59/mo price tag.</span></h1>
+      <p class="lead">AdRadar is a browser extension for the Meta Ad Library plus a free BYOK AI hook analyzer. <b>Download any ad in 1 click</b>, spot ads running <b>14+ / 30+ days</b>, keep a <b>local swipe file</b>, and turn winning copy into <b>3 ready-to-shoot scripts</b> with your own OpenAI, Claude or Gemini key.</p>
+      <div class="cta-row">
+        <a class="btn primary big" href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Get AdRadar Pro — $29 one-time ↗</a>
+        <a class="btn big" href="#analyzer">Try the free analyzer ↓</a>
+      </div>
+      <div class="trust">✓ No login &nbsp; ✓ 100% local-first &nbsp; ✓ Free core features &nbsp; ✓ 30-day money-back guarantee</div>
+    </div>
+    <div class="hero-visual">
+      <img src="/img/screenshot-1-adlibrary.png" alt="AdRadar inside the Meta Ad Library — download buttons and Winner badges on ad cards" width="1280" height="800">
+    </div>
+  </section>
+
+  <!-- Free web analyzer -->
+  <section id="analyzer" class="section">
+    <div class="section-head">
+      <span class="kicker">Free web tool · BYOK</span>
+      <h2>Free AI Ad Hook &amp; Script Analyzer</h2>
+      <p class="lead">No account, no license, no AdRadar server. Paste a competitor ad (or a landing page URL) and use your own <b>OpenAI / Claude / Gemini</b> API key. The request goes straight from your browser to the provider you pick.</p>
+    </div>
+
+    <div class="analyzer">
+      <div class="card form-card">
+        <div class="row-between">
+          <label class="field-label" for="copyInput">Competitor ad copy</label>
+          <button class="link-btn" id="sampleBtn" type="button">Load sample ad</button>
+        </div>
+        <textarea id="copyInput" class="input textarea" rows="7" placeholder="Paste the ad copy here…&#10;&#10;Tip: include the first line — that's usually the hook."></textarea>
+
+        <label class="field-label" for="urlInput">Or pull text from a landing / product page (optional)</label>
+        <div class="inline-row">
+          <input id="urlInput" class="input" type="url" placeholder="https://competitor-product-page.com/serum">
+          <button id="extractBtn" class="btn" type="button">Extract page text</button>
+        </div>
+        <div id="extractStatus" class="status" hidden></div>
+
+        <div class="grid-2">
+          <div><label class="field-label" for="advInput">Advertiser</label><input id="advInput" class="input" type="text" placeholder="GlowSkin Official"></div>
+          <div><label class="field-label" for="formatInput">Format</label><input id="formatInput" class="input" type="text" placeholder="Video / Single image / Carousel"></div>
+          <div><label class="field-label" for="daysInput">Days running</label><input id="daysInput" class="input" type="number" min="0" placeholder="21"></div>
+          <div><label class="field-label" for="ctaInput">CTA</label><input id="ctaInput" class="input" type="text" placeholder="Shop Now"></div>
+        </div>
+        <label class="field-label" for="myProductInput">Your product (optional — scripts get adapted to it)</label>
+        <textarea id="myProductInput" class="input textarea" rows="2" placeholder="What you sell, who it's for, your unfair advantage…"></textarea>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="providerSel">AI provider</label>
+            <select id="providerSel" class="input">
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic Claude</option>
+              <option value="gemini">Google Gemini</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="modelInput">Model</label>
+            <input id="modelInput" class="input" type="text" value="gpt-4o-mini">
+          </div>
+        </div>
+        <label class="field-label" for="keyInput">Your API key <span id="keyHint" class="muted-small"></span></label>
+        <input id="keyInput" class="input" type="password" autocomplete="off" placeholder="sk-… / AIza…">
+        <div class="row-between small-row">
+          <label class="check"><input id="rememberKey" type="checkbox" checked> Remember key in this browser only (localStorage)</label>
+          <button class="link-btn" id="forgetBtn" type="button">Forget saved keys</button>
+        </div>
+        <label class="field-label" for="languageSel">Output language</label>
+        <select id="languageSel" class="input">
+          <option value="">Same as ad copy</option>
+          <option value="English">English</option>
+          <option value="Korean">한국어</option>
+          <option value="Spanish">Español</option>
+          <option value="Japanese">日本語</option>
+          <option value="German">Deutsch</option>
+          <option value="French">Français</option>
+        </select>
+
+        <button id="analyzeBtn" class="btn primary big full" type="button">✨ Analyze ad — free (BYOK)</button>
+        <div id="analyzeError" class="error" hidden></div>
+        <p class="muted-small">Your key is read only by this page and sent only to the provider's API. Nothing is logged or stored on our side.</p>
+      </div>
+
+      <div class="card result-card" id="resultBox">
+        <div class="result-empty">
+          <div class="emoji">🎯</div>
+          <p>Your <b>first 3-second hook</b>, core angles, CTA and <b>3 script variations</b> will appear here.</p>
+          <p class="muted-small">Click "Load sample ad" on the left to see how it works.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section alt">
+    <div class="section-head">
+      <span class="kicker">What the extension does</span>
+      <h2>Everything AdRadar does on the Meta Ad Library</h2>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <div class="f-icon">⬇</div>
+        <h3>1-click download</h3>
+        <p>Every ad card gets download buttons: save the <b>image</b>, the <b>MP4 video</b> or copy the ad text — no right-click, no inspect element, no broken "download" buttons.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon">🔥</div>
+        <h3>Winning Ads badges &amp; filter</h3>
+        <p>AdRadar parses each ad's start date and marks <b>🔥 Winner (14d+)</b> and <b>👑 Top Winner (30d+)</b>. Filter by winner tier or media type, and sort by how long ads have been running.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon">🔖</div>
+        <h3>Local Swipe File + CSV/JSON</h3>
+        <p>Save ads to <code>chrome.storage.local</code> and export the whole swipe file as <b>CSV or JSON</b> in one click. No account, no login wall, nothing disappears when a vendor shuts down.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon">✨</div>
+        <h3>BYOK AI Hook &amp; Script Analyzer <span class="tag">PRO</span></h3>
+        <p>Bring your own OpenAI, Claude or Gemini key (stored on your device). Get the <b>first 3-second hook</b>, core angles, CTA and <b>3 script variations</b> for any ad.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon">📸</div>
+        <h3>Brand snapshot diff <span class="tag">PRO</span></h3>
+        <p>Save a snapshot of a competitor's ads. On your next visit AdRadar shows <b>new ads</b> and <b>stopped ads</b> at a glance, so you see what they launched and what they killed.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon">🔒</div>
+        <h3>No login · no server</h3>
+        <p>AdRadar reads the page in your browser. There is no AdRadar account, no server upload, no ad tracking. The only network calls are the ones your own AI key makes.</p>
+      </article>
+    </div>
+
+    <div class="compare-wrap">
+      <h3>How it compares</h3>
+      <table class="compare">
+        <thead>
+          <tr><th></th><th>AdRadar Free</th><th class="hl">AdRadar Pro · $29 once</th><th>Foreplay</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1-click image / MP4 / copy download</td><td>✓</td><td class="hl">✓</td><td>✓</td></tr>
+          <tr><td>14d+ / 30d+ Winner badges &amp; runtime sort</td><td>✓</td><td class="hl">✓</td><td>✓</td></tr>
+          <tr><td>Local swipe file + CSV / JSON export</td><td>✓</td><td class="hl">✓</td><td>Cloud account</td></tr>
+          <tr><td>AI hook &amp; 3 script variations</td><td>Free on this page (BYOK)</td><td class="hl">✓ inside the extension</td><td>✓ own AI</td></tr>
+          <tr><td>Brand snapshot diff (new vs stopped ads)</td><td>—</td><td class="hl">✓</td><td>✓</td></tr>
+          <tr><td>Login required</td><td>No</td><td class="hl">No</td><td>Yes</td></tr>
+          <tr><td>Price</td><td>$0</td><td class="hl">$29 one-time</td><td>$59 / month</td></tr>
+        </tbody>
+      </table>
+      <p class="muted-small">MagicBrief (a similar ad-research tool) shut down on 2026-07-31 — a reminder of why AdRadar keeps your swipe file in your own browser. Competitor pricing checked from public pricing pages.</p>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section">
+    <div class="section-head">
+      <span class="kicker">Simple pricing</span>
+      <h2>Free core. Pro once, not monthly.</h2>
+    </div>
+    <div class="pricing">
+      <div class="price-card">
+        <div class="price-name">AdRadar Free</div>
+        <div class="price-amount">$0</div>
+        <ul>
+          <li>1-click image / MP4 / copy download buttons on every card</li>
+          <li>🔥 Winner 14d+ and 👑 Top Winner 30d+ badges</li>
+          <li>Winner-tier and media-type filters + runtime sort</li>
+          <li>Local Swipe File with CSV / JSON export &amp; import</li>
+          <li>No login, no server, 100% local-first</li>
+        </ul>
+        <a class="btn full" href="#install">Install free extension ↓</a>
+      </div>
+      <div class="price-card pro">
+        <div class="badge-top">ONE-TIME · BEST VALUE</div>
+        <div class="price-name">AdRadar Pro</div>
+        <div class="price-amount">$29 <span>one-time</span></div>
+        <ul>
+          <li><b>Everything in Free</b></li>
+          <li><b>BYOK AI Hook &amp; Script Analyzer</b> inside the extension — OpenAI, Claude or Gemini with your own key</li>
+          <li><b>Competitor brand snapshot diff</b> — new vs stopped ads on every revisit</li>
+          <li>Lifetime license, no subscription</li>
+          <li><b>30-day money-back guarantee</b></li>
+        </ul>
+        <a class="btn primary full" href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Get AdRadar Pro — $29 ↗</a>
+        <p class="muted-small">Secure checkout on Gumroad · license key unlocks Pro in the extension</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section id="install" class="section alt">
+    <div class="section-head">
+      <span class="kicker">Install</span>
+      <h2>Install AdRadar in 30 seconds</h2>
+    </div>
+    <div class="install-grid">
+      <article class="card install-card">
+        <h3>1 · Microsoft Edge Add-ons</h3>
+        <p>AdRadar is submitted to the Microsoft Edge Add-ons store. When it is live, install it in one click from the store listing.</p>
+        <span class="pill-status">Submitted · in review</span>
+      </article>
+      <article class="card install-card">
+        <h3>2 · Chrome / Edge (Developer mode)</h3>
+        <ol>
+          <li>Open the source repo: <a href="https://github.com/my99lover-design/adradar-meta-ad-spy" target="_blank" rel="noopener">github.com/my99lover-design/adradar-meta-ad-spy</a> and download the ZIP (Code → Download ZIP, or the releases folder).</li>
+          <li>Unzip the folder.</li>
+          <li>Go to <code>chrome://extensions</code> or <code>edge://extensions</code> and turn on <b>Developer mode</b>.</li>
+          <li>Click <b>Load unpacked</b> and pick the unzipped <code>adradar-extension</code> folder.</li>
+          <li>Open <a href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener">Meta Ad Library</a> — badges and buttons appear on every ad card.</li>
+        </ol>
+      </article>
+      <article class="card install-card">
+        <h3>3 · Unlock Pro</h3>
+        <p>After buying on Gumroad you receive a license key by email. Open the AdRadar popup → <b>Studio</b> → <b>Settings &amp; Pro</b>, paste the key and press <b>Activate license</b>.</p>
+        <p class="muted-small">Then add your own AI key in Settings to use the Hook Analyzer inside the extension.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">FAQ</span>
+      <h2>Questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is my API key safe?</summary><p>Yes. On this page your key stays in your browser (localStorage if you leave "Remember" checked) and is sent only to the provider you choose. In the extension it is stored in <code>chrome.storage.local</code>. There is no AdRadar account or server that receives it.</p></details>
+      <details><summary>Do I need an AI key to use the extension?</summary><p>No. Downloads, Winner badges, filters, the Swipe File and CSV/JSON export work without any key or login. An AI key is only needed for the Hook &amp; Script Analyzer.</p></details>
+      <details><summary>What does "BYOK" mean?</summary><p>Bring Your Own Key. You use your own OpenAI / Anthropic / Google AI account, so you pay the provider directly (usually fractions of a cent per analysis) instead of a monthly subscription.</p></details>
+      <details><summary>Why did my download not work?</summary><p>AdRadar asks Chrome/Edge to download the media URL the ad exposes. If Meta serves a protected or expired URL, reload the Ad Library page and try again; the extension falls back to fetching the file in the background for common image and video hosts.</p></details>
+      <details><summary>Where is my swipe file stored?</summary><p>In <code>chrome.storage.local</code> in your own browser profile. Export CSV/JSON any time from the Studio. Clearing extension data removes it — export a backup first.</p></details>
+      <details><summary>Refunds?</summary><p>AdRadar Pro comes with a 30-day money-back guarantee through Gumroad.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <img src="/img/icon48.png" alt="" width="26" height="26">
+      <b>AdRadar</b> · by SebitLab
+    </div>
+    <div class="footer-links">
+      <a href="#analyzer">Analyzer</a>
+      <a href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://github.com/my99lover-design/adradar-meta-ad-spy" target="_blank" rel="noopener">GitHub</a>
+      <a href="/privacy.html">Privacy</a>
+    </div>
+    <div class="muted-small">No cookies · No analytics · No account. © 2026 SebitLab</div>
+  </div>
+</footer>
+
+<script src="/lib/prompt.js"></script>
+<script src="/lib/ai.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — AdRadar</title>
+  <meta name="description" content="AdRadar privacy policy: no accounts, no tracking, local-first. Your AI API key stays in your browser and is sent only to the AI provider you choose.">
+  <link rel="canonical" href="https://adradar.my99lover.workers.dev/privacy">
+  <link rel="icon" type="image/png" href="/img/icon32.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><img src="/img/icon48.png" alt="" width="30" height="30"><span class="brand-name">AdRadar</span></a>
+    <a class="btn" style="margin-left:auto" href="/">← Back to AdRadar</a>
+  </div>
+</header>
+<main style="max-width:820px;padding-top:40px;padding-bottom:60px">
+  <h1 style="font-size:34px;margin-bottom:8px">Privacy Policy</h1>
+  <p class="muted-small">Last updated: 2026-12-20 · AdRadar by SebitLab</p>
+
+  <h2 style="font-size:22px;margin-top:30px">Short version</h2>
+  <p>AdRadar has <b>no accounts, no analytics, no cookies and no AdRadar server that stores your data</b>. The browser extension keeps everything in your browser's local storage. The free web analyzer sends your request directly from your browser to the AI provider whose API key you entered.</p>
+
+  <h2 style="font-size:22px;margin-top:30px">1. The browser extension</h2>
+  <ul>
+    <li><b>Data it reads:</b> only the Meta Ad Library pages you open with the extension (<code>https://www.facebook.com/ads/library/*</code>) — the ad cards' public text, dates, media URLs and links — so it can show download buttons, winner badges, filters and snapshots.</li>
+    <li><b>Where it is stored:</b> your saved Swipe File, brand snapshots, settings and (if you enter one) your API key and Gumroad license cache live in <code>chrome.storage.local</code> inside your own browser profile. Nothing is uploaded to us.</li>
+    <li><b>Downloads:</b> when you click a download button, the extension asks your browser to download the media URL the page already exposes. Files go to your browser's Downloads folder under <code>AdRadar/</code>.</li>
+    <li><b>AI analyzer (Pro):</b> when you run an analysis, the ad text you selected and your prompt are sent from your browser directly to the AI provider you chose (OpenAI, Anthropic or Google) using your own API key. Their handling of that request is covered by their policies.</li>
+    <li><b>License check:</b> a license key you enter is sent to Gumroad's license verification API (<code>api.gumroad.com</code>) to confirm your purchase.</li>
+    <li><b>Permissions:</b> <code>storage</code> (save your local swipe file/settings), <code>downloads</code> (save media), and host access to the Meta Ad Library page, Meta CDN hosts (media download fallback), the three AI API endpoints and Gumroad's license API. No permission is used for anything else.</li>
+  </ul>
+
+  <h2 style="font-size:22px;margin-top:30px">2. This website (free web analyzer)</h2>
+  <ul>
+    <li>No cookies, no analytics scripts, no login.</li>
+    <li>Your AI API key is kept in this browser's <code>localStorage</code> only if you leave the "Remember key" box checked; otherwise it is discarded when you close the page. It is sent only to the provider you picked.</li>
+    <li>"Extract page text" sends the URL you typed to our Cloudflare Worker (<code>/api/extract</code>), which fetches that public page and returns its title, description, headings and visible text. The Worker does not log or store page contents.</li>
+    <li>Like any website, Cloudflare may process basic request metadata (IP address, user agent) to deliver the page and protect against abuse.</li>
+  </ul>
+
+  <h2 style="font-size:22px;margin-top:30px">3. Purchases</h2>
+  <p>AdRadar Pro is sold through Gumroad. Payment details are handled by Gumroad under its own privacy policy; we receive only the email address attached to your purchase for license verification.</p>
+
+  <h2 style="font-size:22px;margin-top:30px">4. Removing your data</h2>
+  <p>Delete saved data with <b>Studio → Settings &amp; Pro → Clear all data</b>, or remove the extension to erase all of its local storage. On the web page, press <b>Forget saved keys</b> or clear site data in your browser.</p>
+
+  <h2 style="font-size:22px;margin-top:30px">5. Contact</h2>
+  <p>Questions or data requests: open an issue at <a href="https://github.com/my99lover-design/adradar-meta-ad-spy" target="_blank" rel="noopener">github.com/my99lover-design/adradar-meta-ad-spy</a>.</p>
+</main>
+<footer class="footer"><div class="footer-inner"><div><img src="/img/icon48.png" alt="" width="26" height="26"><b>AdRadar</b> · by SebitLab</div><div class="muted-small" style="margin-left:auto">© 2026 SebitLab</div></div></footer>
+</body>
+</html>
