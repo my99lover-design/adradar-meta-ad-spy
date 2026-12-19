@@ -1,0 +1,144 @@
+/* AdRadar — injected card UI (scoped by adradar- prefix) */
+.adradar-top {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+  margin: 6px 0 4px 0 !important;
+  padding: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif !important;
+  line-height: 1.2 !important;
+}
+
+.adradar-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 8px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1px !important;
+  white-space: nowrap !important;
+  border: 1px solid transparent !important;
+}
+
+.adradar-badge-top {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35) !important;
+}
+
+.adradar-badge-winner {
+  background: linear-gradient(135deg, #f97316, #ef4444) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3) !important;
+}
+
+.adradar-badge-active {
+  background: #eef2f7 !important;
+  color: #475569 !important;
+  border-color: #dbe3ee !important;
+  font-weight: 600 !important;
+}
+
+.adradar-badge-new {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border-color: #86efac !important;
+}
+
+.adradar-badge-stopped {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #fca5a5 !important;
+}
+
+.adradar-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+  margin: 8px 0 4px 0 !important;
+  padding: 6px 8px !important;
+  background: #0f172a !important;
+  border-radius: 10px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif !important;
+}
+
+.adradar-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  background: rgba(30, 41, 59, 0.9) !important;
+  color: #e2e8f0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  padding: 6px 9px !important;
+  border-radius: 7px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  font-family: inherit !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+.adradar-btn:hover {
+  background: #334155 !important;
+  border-color: #64748b !important;
+}
+
+.adradar-btn:disabled {
+  opacity: 0.55 !important;
+  cursor: default !important;
+}
+
+.adradar-btn-primary {
+  background: linear-gradient(135deg, #f97316, #ef4444) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+.adradar-btn-primary:hover {
+  filter: brightness(1.08) !important;
+  background: linear-gradient(135deg, #f97316, #ef4444) !important;
+}
+
+.adradar-btn-saved {
+  background: #10b981 !important;
+  border-color: transparent !important;
+  color: #04211a !important;
+}
+
+.adradar-btn-pro {
+  border-color: rgba(168, 85, 247, 0.65) !important;
+  color: #e9d5ff !important;
+}
+
+.adradar-pro-tag {
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  margin-left: 3px !important;
+  padding: 1px 4px !important;
+  border-radius: 4px !important;
+  background: #7c3aed !important;
+  color: #ffffff !important;
+  vertical-align: middle !important;
+}
+
+.adradar-hidden {
+  display: none !important;
+}
+
+#adradar-panel-host {
+  position: fixed !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 2147483646 !important;
+}

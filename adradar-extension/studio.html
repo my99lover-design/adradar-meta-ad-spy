@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdRadar Studio — Swipe File &amp; AI Hook Analyzer</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="30" height="30">
+      <div>
+        <div class="name">AdRadar Studio</div>
+        <div class="sub">Meta Ad Library spy · local-first swipe file · BYOK AI hook analyzer</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-tab="swipe">🔖 Swipe File</button>
+      <button class="tab" data-tab="snapshots">📸 Brand Snapshots</button>
+      <button class="tab" data-tab="analyze">✨ AI Hook Analyzer</button>
+      <button class="tab" data-tab="settings">⚙ Settings &amp; Pro</button>
+    </nav>
+    <span id="proBadge" class="badge">FREE</span>
+  </header>
+
+  <main>
+    <!-- Swipe File -->
+    <section id="view-swipe" class="view">
+      <div class="toolbar">
+        <div class="toolbar-title">Swipe File <span id="swipeTotal" class="count-pill">0</span></div>
+        <input id="swipeSearch" class="input" type="search" placeholder="Search advertiser, copy, CTA…">
+        <select id="swipeFilter" class="input select">
+          <option value="all">All ads</option>
+          <option value="winner">🔥 Winners 14d+</option>
+          <option value="top">👑 Top Winners 30d+</option>
+          <option value="video">🎬 Video</option>
+          <option value="image">🖼 Image / Carousel</option>
+        </select>
+        <span class="spacer"></span>
+        <button id="exportCsv" class="btn">⬇ Export CSV</button>
+        <button id="exportJson" class="btn">⬇ Export JSON</button>
+        <label class="btn file-btn">⬆ Import JSON<input id="importJson" type="file" accept="application/json,.json" hidden></label>
+      </div>
+      <div id="swipeGrid" class="grid"></div>
+      <div id="swipeEmpty" class="empty" hidden>
+        <div class="empty-icon">📡</div>
+        <h2>No saved ads yet</h2>
+        <p>Open <a href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener">Meta Ad Library</a> and press <b>🔖 Save</b> on any ad card. Saved ads stay in this browser (chrome.storage.local) — no account, no server.</p>
+      </div>
+    </section>
+
+    <!-- Brand Snapshots -->
+    <section id="view-snapshots" class="view" hidden>
+      <div class="section-head">
+        <h2>📸 Competitor Brand Snapshots</h2>
+        <p class="muted">On an advertiser page in Meta Ad Library (URL contains <code>view_all_page_id=…</code>), click <b>Save snapshot now</b> in the AdRadar panel. Next time you visit, new ads get a 🆕 NEW chip and ads that stopped running are listed in the panel.</p>
+      </div>
+      <div id="snapshotList"></div>
+      <div id="snapshotEmpty" class="empty" hidden>
+        <div class="empty-icon">📸</div>
+        <h2>No brand snapshots yet</h2>
+        <p>Open a competitor's <b>View ads</b> page in Meta Ad Library and use the snapshot button in the AdRadar panel.</p>
+      </div>
+    </section>
+
+    <!-- AI Hook Analyzer -->
+    <section id="view-analyze" class="view" hidden>
+      <div id="proGate" class="gate" hidden>
+        <div class="gate-icon">✨</div>
+        <h2>AI Hook &amp; Script Analyzer is part of AdRadar Pro</h2>
+        <p>Feed any competitor ad to your own OpenAI / Claude / Gemini key and get the 3-second hook, core angles, CTA and <b>3 ready-to-shoot script variations</b>. Your API key is stored locally and only sent to the provider you choose.</p>
+        <div class="gate-actions">
+          <a class="btn primary" href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Get AdRadar Pro — $29 one-time ↗</a>
+          <a class="btn" id="webAnalyzerLink" href="https://adradar.my99lover.workers.dev" target="_blank" rel="noopener">Try the free web analyzer (BYOK) ↗</a>
+          <button class="btn" id="gateEnterKey">I have a license key →</button>
+        </div>
+        <p class="muted small">One-time license · 30-day money-back guarantee · also includes brand snapshot diff</p>
+      </div>
+
+      <div id="analyzerForm" hidden>
+        <div class="section-head">
+          <h2>✨ AI Ad Hook &amp; Script Analyzer <span class="pro-tag">PRO</span></h2>
+          <p class="muted">Pick a saved ad or paste ad copy. AdRadar builds the prompt; the call goes straight from your browser to your AI provider (BYOK).</p>
+        </div>
+
+        <div class="analyzer-grid">
+          <div class="panel">
+            <label class="field"><span>Saved ad</span>
+              <select id="adSelect" class="input select"></select>
+            </label>
+            <label class="field"><span>Ad copy (editable)</span>
+              <textarea id="copyInput" class="input textarea" rows="9" placeholder="Paste the competitor ad copy here…"></textarea>
+            </label>
+            <div class="row2">
+              <label class="field"><span>Advertiser</span><input id="advInput" class="input" type="text" placeholder="e.g. Acme Skincare"></label>
+              <label class="field"><span>Format</span><input id="formatInput" class="input" type="text" placeholder="Video / Single image / Carousel"></label>
+            </div>
+            <div class="row2">
+              <label class="field"><span>Days running</span><input id="daysInput" class="input" type="number" min="0" placeholder="e.g. 34"></label>
+              <label class="field"><span>CTA</span><input id="ctaInput" class="input" type="text" placeholder="Shop Now"></label>
+            </div>
+            <label class="field"><span>Landing URL (optional)</span><input id="landingInput" class="input" type="url" placeholder="https://…"></label>
+            <label class="field"><span>My product (optional — adapt scripts to this)</span>
+              <textarea id="myProductInput" class="input textarea" rows="3" placeholder="What you sell, who it's for, your unfair advantage…"></textarea>
+            </label>
+            <label class="field"><span>Output language</span>
+              <select id="languageSelect" class="input select">
+                <option value="">Same as ad copy</option>
+                <option value="English">English</option>
+                <option value="Korean">한국어</option>
+                <option value="Spanish">Español</option>
+                <option value="Japanese">日本語</option>
+                <option value="German">Deutsch</option>
+                <option value="French">Français</option>
+              </select>
+            </label>
+
+            <div id="aiStatus" class="ai-status"></div>
+            <div id="aiKeyBox" class="ai-key-box" hidden>
+              <div class="row2">
+                <label class="field"><span>AI provider</span>
+                  <select id="quickProvider" class="input select">
+                    <option value="openai">OpenAI</option>
+                    <option value="anthropic">Anthropic Claude</option>
+                    <option value="gemini">Google Gemini</option>
+                  </select>
+                </label>
+                <label class="field"><span>Model</span><input id="quickModel" class="input" type="text"></label>
+              </div>
+              <label class="field"><span>Your API key (saved only on this device)</span>
+                <input id="quickKey" class="input" type="password" autocomplete="off" placeholder="sk-… / AIza…">
+              </label>
+              <button id="quickSaveKey" class="btn">Save key</button>
+            </div>
+
+            <button id="analyzeBtn" class="btn primary big">✨ Analyze with AI</button>
+            <div id="analyzeError" class="error" hidden></div>
+          </div>
+
+          <div class="panel result-panel" id="analyzerResult">
+            <div class="empty small-empty">
+              <div class="empty-icon">🎯</div>
+              <p>Your hook breakdown and 3 script variations will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings & Pro -->
+    <section id="view-settings" class="view" hidden>
+      <div class="settings-grid">
+        <div class="panel">
+          <h2>⚡ AdRadar Pro</h2>
+          <div id="proStatus" class="pro-status">Free plan</div>
+          <label class="field"><span>License key</span>
+            <input id="licKey" class="input" type="text" autocomplete="off" placeholder="Paste your Gumroad license key">
+          </label>
+          <div class="btn-row">
+            <button id="activateBtn" class="btn primary">Activate license</button>
+            <button id="deactivateBtn" class="btn" hidden>Deactivate</button>
+          </div>
+          <div id="licMessage" class="muted small"></div>
+          <hr>
+          <p class="muted small">Don't have Pro yet?</p>
+          <a class="btn primary full" href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Get AdRadar Pro — $29 one-time ↗</a>
+          <p class="muted small">30-day money-back guarantee. One license unlocks the AI Hook &amp; Script Analyzer and brand snapshot diff in this browser.</p>
+        </div>
+
+        <div class="panel">
+          <h2>🔑 BYOK AI Provider</h2>
+          <p class="muted small">Your key is saved in <code>chrome.storage.local</code> on this device only. Requests go directly from the extension to the provider — AdRadar has no server and pays no API bill for you.</p>
+          <div class="row2">
+            <label class="field"><span>Provider</span>
+              <select id="setProvider" class="input select">
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic Claude</option>
+                <option value="gemini">Google Gemini</option>
+              </select>
+            </label>
+            <label class="field"><span>Model</span><input id="setModel" class="input" type="text"></label>
+          </div>
+          <label class="field"><span>API key <span id="keyState" class="muted"></span></span>
+            <input id="setKey" class="input" type="password" autocomplete="off" placeholder="Enter a new key to replace the saved one">
+          </label>
+          <div class="btn-row">
+            <button id="saveAiBtn" class="btn primary">Save AI settings</button>
+            <button id="clearKeyBtn" class="btn">Clear key</button>
+          </div>
+          <p class="muted small" id="keyHelp"></p>
+        </div>
+
+        <div class="panel">
+          <h2>🧭 Defaults</h2>
+          <label class="field"><span>My product (used in every analysis prompt)</span>
+            <textarea id="setMyProduct" class="input textarea" rows="3" placeholder="What you sell, who it's for…"></textarea>
+          </label>
+          <label class="field"><span>Default output language</span>
+            <select id="setLanguage" class="input select">
+              <option value="">Same as ad copy</option>
+              <option value="English">English</option>
+              <option value="Korean">한국어</option>
+              <option value="Spanish">Español</option>
+              <option value="Japanese">日本語</option>
+              <option value="German">Deutsch</option>
+              <option value="French">Français</option>
+            </select>
+          </label>
+          <button id="saveDefaultsBtn" class="btn primary">Save defaults</button>
+        </div>
+
+        <div class="panel">
+          <h2>💾 Local data</h2>
+          <p class="muted small">Everything is stored in this browser profile. No account, no telemetry, no server upload.</p>
+          <div class="btn-row wrap">
+            <button id="settingsExportCsv" class="btn">⬇ CSV</button>
+            <button id="settingsExportJson" class="btn">⬇ JSON</button>
+            <label class="btn file-btn">⬆ Import JSON<input id="settingsImportJson" type="file" accept="application/json,.json" hidden></label>
+            <button id="clearDataBtn" class="btn danger">Clear all data</button>
+          </div>
+          <hr>
+          <p class="muted small">Free web analyzer: <a href="https://adradar.my99lover.workers.dev" target="_blank" rel="noopener">adradar.my99lover.workers.dev</a><br>AdRadar v<span id="verText">1.0.0</span> · Made by SebitLab</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="lib/dates.js"></script>
+  <script src="lib/winning.js"></script>
+  <script src="lib/csv.js"></script>
+  <script src="lib/prompt.js"></script>
+  <script src="lib/snapshot.js"></script>
+  <script src="lib/ai.js"></script>
+  <script src="lib/license.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
