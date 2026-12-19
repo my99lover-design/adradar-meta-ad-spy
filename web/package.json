@@ -1,0 +1,7 @@
+{
+  "name": "adradar-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AdRadar landing page + free BYOK AI ad hook analyzer on Cloudflare Workers"
+}
