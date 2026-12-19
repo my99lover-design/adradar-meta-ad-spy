@@ -1,0 +1,13 @@
+{
+  "extName": {
+    "message": "AdRadar — Meta Ad Library Spy, Winner Filter & AI Hook Analyzer",
+    "description": "Extension name shown in the browser, the Edge Add-ons store and the toolbar."
+  },
+  "extDescription": {
+    "message": "1-click download of Meta Ad Library images, MP4s & copy. Spot 14d+/30d+ winning ads, save a local swipe file. No login.",
+    "description": "Short description (max 132 characters)."
+  },
+  "actionTitle": {
+    "message": "AdRadar — Meta Ad Library Spy"
+  }
+}
