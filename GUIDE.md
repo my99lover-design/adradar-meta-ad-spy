@@ -7,6 +7,7 @@ Thank you for buying **AdRadar Pro**! This guide gets you from download to your 
 - `README.md` / `GUIDE.md` — this documentation
 
 **Your links**
+- Install free on Microsoft Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/lobkomcjjhbhjjinpobodhjaaecbnncd
 - Free web analyzer (BYOK, no license needed): https://adradar.my99lover.workers.dev
 - Source & issue board: https://github.com/my99lover-design/adradar-meta-ad-spy
 - Gumroad product page: https://lovelife465.gumroad.com/l/adradar-pro
@@ -16,7 +17,7 @@ Thank you for buying **AdRadar Pro**! This guide gets you from download to your 
 ## 1. Install the extension
 
 ### Option A — Microsoft Edge Add-ons (recommended for Edge)
-1. Open the Edge Add-ons listing for **AdRadar** (link on the web page / GitHub README once live).
+1. Open the Edge Add-ons listing for **AdRadar**: https://microsoftedge.microsoft.com/addons/detail/lobkomcjjhbhjjinpobodhjaaecbnncd
 2. Click **Get → Add extension**.
 
 ### Option B — Load unpacked (Chrome, Edge, Brave, any Chromium browser)
