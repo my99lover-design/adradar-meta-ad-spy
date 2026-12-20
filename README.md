@@ -3,6 +3,7 @@
 A **local-first** browser extension (Manifest V3) for the [Meta Ad Library](https://www.facebook.com/ads/library/). Download any ad in one click, see which ads have been running longest, keep your own swipe file, and reverse-engineer winning copy with **your own** AI key.
 
 - **No login. No AdRadar server. 100% local-first.**
+- **Install free on Microsoft Edge**: **[AdRadar on Microsoft Edge Add-ons →](https://microsoftedge.microsoft.com/addons/detail/lobkomcjjhbhjjinpobodhjaaecbnncd)**
 - Works in **Microsoft Edge** (Edge Add-ons store) and **Chrome / Edge** via Developer mode.
 - Free web analyzer (BYOK): **https://adradar.my99lover.workers.dev**
 - Get Pro ($29 one-time): **https://lovelife465.gumroad.com/l/adradar-pro**
@@ -34,8 +35,10 @@ A **local-first** browser extension (Manifest V3) for the [Meta Ad Library](http
 
 ## Install
 
-### Microsoft Edge Add-ons
-Search for **AdRadar** in the [Edge Add-ons store](https://microsoftedge.microsoft.com/addons) (listing submitted; link appears here once live).
+### Microsoft Edge Add-ons (live)
+**[Install AdRadar on Microsoft Edge →](https://microsoftedge.microsoft.com/addons/detail/lobkomcjjhbhjjinpobodhjaaecbnncd)**
+
+Or search **AdRadar** in the [Microsoft Edge Add-ons store](https://microsoftedge.microsoft.com/addons).
 
 ### Chrome / Edge — Developer mode (works now)
 1. Download this repository as a ZIP (**Code → Download ZIP**) or grab `adradar-extension/dist/adradar-extension-1.0.0.zip` and unzip it.
