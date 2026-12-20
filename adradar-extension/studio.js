@@ -9,6 +9,7 @@
   var snapLib = AdRadar.snapshot;
   var ai = AdRadar.ai;
   var license = AdRadar.license;
+  var cloud = AdRadar.cloud;
 
   var GUMROAD_URL = 'https://lovelife465.gumroad.com/l/adradar-pro';
   var WEB_URL = 'https://adradar.my99lover.workers.dev';
@@ -24,8 +25,10 @@
     model: 'gpt-4o-mini',
     keys: { openai: '', anthropic: '', gemini: '' },
     myProduct: '',
-    language: ''
+    language: '',
+    cloud: { baseUrl: cloud.BASE_URL, boardToken: '', licenseKey: '', boardSlug: '', clientId: '' }
   };
+  var cloudStatus = { text: '', kind: '' };
 
   var state = {
     swipe: [],
@@ -113,6 +116,15 @@
       }
       if (typeof raw.myProduct === 'string') s.myProduct = raw.myProduct;
       if (typeof raw.language === 'string') s.language = raw.language;
+      if (raw.cloud && typeof raw.cloud === 'object') {
+        s.cloud = cloud.normalizeConfig({
+          baseUrl: raw.cloud.baseUrl || cloud.BASE_URL,
+          boardToken: raw.cloud.boardToken || '',
+          licenseKey: raw.cloud.licenseKey || '',
+          boardSlug: raw.cloud.boardSlug || '',
+          clientId: raw.cloud.clientId || ''
+        });
+      }
     }
     return s;
   }
@@ -250,6 +262,7 @@
       if (copy) html += '<button class="btn" data-act="copy">📋 Copy</button>';
       if (ad.landingUrl) html += '<a class="btn" href="' + esc(ad.landingUrl) + '" target="_blank" rel="noopener">Landing ↗</a>';
       if (ad.sourceUrl) html += '<a class="btn" href="' + esc(ad.sourceUrl) + '" target="_blank" rel="noopener">Ad ↗</a>';
+      html += '<button class="btn" data-act="cloud" type="button">☁️ Cloud</button>';
       html += '<button class="btn danger" data-act="remove">✕ Remove</button>';
       html += '</div></article>';
     }
@@ -478,6 +491,144 @@
     });
   }
 
+  // ---------------------------------------------- Creative Archive Cloud ---
+  function paintCloudStatus(text, kind) {
+    var el = $('cloudSettingsStatus');
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = kind === 'ok' ? '#6ee7b7' : kind === 'err' ? '#fca5a5' : kind === 'warn' ? '#fcd34d' : '';
+  }
+  function setCloudStatus(text, kind) {
+    cloudStatus = { text: text || '', kind: kind || '' };
+    paintCloudStatus(cloudStatus.text, cloudStatus.kind);
+  }
+  function renderCloudSettings() {
+    var cfg = cloud.normalizeConfig(state.settings.cloud);
+    if ($('cloudTokenInput')) $('cloudTokenInput').value = cfg.boardToken;
+    if ($('cloudLicenseInput')) $('cloudLicenseInput').value = cfg.licenseKey;
+    var shareRow = $('cloudShareRow');
+    if (shareRow) {
+      if (cfg.boardSlug) {
+        shareRow.hidden = false;
+        shareRow.innerHTML = 'Share link: <a href="https://creative-archive.my99lover.workers.dev/board/' + esc(cfg.boardSlug) + '" target="_blank" rel="noopener">/board/' + esc(cfg.boardSlug) + '</a>';
+      } else {
+        shareRow.hidden = true;
+        shareRow.textContent = '';
+      }
+    }
+    if (cloudStatus.text) paintCloudStatus(cloudStatus.text, cloudStatus.kind);
+    else if (cfg.boardToken) paintCloudStatus('✓ Cloud Archive connected' + (cfg.boardSlug ? ' · board /' + cfg.boardSlug : ''), 'ok');
+    else paintCloudStatus('Not connected — paste a board token or create a free board.', '');
+  }
+  function saveCloudSettingsFromInputs() {
+    var token = ($('cloudTokenInput').value || '').trim();
+    var licenseKey = ($('cloudLicenseInput').value || '').trim();
+    return saveSettings(function (s) {
+      s.cloud = cloud.normalizeConfig({
+        baseUrl: cloud.BASE_URL,
+        boardToken: token,
+        licenseKey: licenseKey,
+        boardSlug: (s.cloud && s.cloud.boardSlug) || '',
+        clientId: (s.cloud && s.cloud.clientId) || cloud.makeClientId()
+      });
+    }).then(function () {
+      if (token) setCloudStatus('✓ Cloud settings saved — token connected.', 'ok');
+      else setCloudStatus('Token cleared — Cloud save is off.', '');
+      renderCloudSettings();
+      toast(token ? 'Cloud Archive connected' : 'Cloud settings saved');
+    });
+  }
+  function createCloudBoard() {
+    var name = ($('cloudBoardNameInput').value || '').trim() || 'AdRadar Cloud Board';
+    var btn = $('cloudCreateBoardBtn');
+    btn.disabled = true; btn.textContent = 'Creating…';
+    var cfg = cloud.normalizeConfig(state.settings.cloud);
+    var clientId = cfg.clientId || cloud.makeClientId();
+    send({ type: 'CLOUD_CREATE_BOARD', config: cfg, name: name, clientId: clientId }).then(function (res) {
+      btn.disabled = false; btn.textContent = '＋ Create free board';
+      if (res && res.ok && res.board && res.token) {
+        saveSettings(function (s) {
+          s.cloud = cloud.normalizeConfig({ baseUrl: cloud.BASE_URL, boardToken: res.token, licenseKey: cfg.licenseKey, boardSlug: res.board.slug, clientId: clientId });
+        }).then(function () {
+          $('cloudBoardNameInput').value = '';
+          setCloudStatus('✓ Free board created — share link /board/' + res.board.slug + ' · token saved.', 'ok');
+          renderCloudSettings();
+          toast('Creative Archive board connected ✓');
+        });
+      } else if (res && res.code === 'FREE_BOARD_LIMIT') {
+        setCloudStatus('✗ ' + (res.error || 'Your free board is already in use.'), 'err');
+        toast('Free board already used — open Creative Archive to upgrade');
+      } else {
+        setCloudStatus('✗ ' + ((res && res.error) || 'Could not create board'), 'err');
+      }
+    });
+  }
+  function testCloudConnection() {
+    var cfg = cloud.normalizeConfig(state.settings.cloud);
+    if (!cfg.boardToken) { setCloudStatus('Paste a board token first.', 'err'); return; }
+    if (!cfg.boardSlug) { setCloudStatus('Token saved. Press “☁️ Save to Cloud Archive” on an ad to verify it (share link appears after the first save).', ''); return; }
+    send({ type: 'CLOUD_BOARD_STATUS', config: cfg }).then(function (res) {
+      if (res && res.ok && res.board) {
+        var b = res.board;
+        setCloudStatus('✓ Connected · ' + b.name + ' · ' + b.itemCount + (b.isCloud ? ' items (Cloud unlimited)' : '/' + b.limit + ' items (free)'), 'ok');
+      } else setCloudStatus('✗ ' + ((res && res.error) || 'Board not found'), 'err');
+    });
+  }
+  function disconnectCloud() {
+    saveSettings(function (s) {
+      s.cloud = cloud.normalizeConfig({ baseUrl: cloud.BASE_URL, boardToken: '', licenseKey: (s.cloud && s.cloud.licenseKey) || '', boardSlug: '', clientId: (s.cloud && s.cloud.clientId) || cloud.makeClientId() });
+    }).then(function () {
+      setCloudStatus('Disconnected from Cloud Archive (token removed from this device).', '');
+      renderCloudSettings();
+      toast('Cloud Archive disconnected');
+    });
+  }
+  function cloudSaveItems(ads) {
+    var cfg = cloud.normalizeConfig(state.settings.cloud);
+    if (!cfg.boardToken) {
+      toast('Set your Creative Archive board token in Settings first');
+      if (state.activeTab !== 'settings') { location.hash = '#settings'; }
+      setTimeout(function () { if ($('cloudTokenInput')) $('cloudTokenInput').focus(); }, 60);
+      return Promise.resolve({ ok: false, error: 'Board token not set' });
+    }
+    var items = cloud.mapAdsToItems(ads);
+    if (!items.length) { toast('No ads to save to Cloud Archive'); return Promise.resolve({ ok: false, error: 'No ads' }); }
+    var chunks = cloud.chunkItems(items, cloud.MAX_BATCH);
+    var totalSaved = 0, last = null, limitReached = false, errors = [], lastBoard = null;
+    return chunks.reduce(function (p, chunk) {
+      return p.then(function () {
+        return send({ type: 'CLOUD_SAVE_ITEMS', config: cfg, items: chunk }).then(function (res) {
+          last = res;
+          if (res && res.board) lastBoard = res.board;
+          if (res && res.ok) {
+            totalSaved += res.savedCount || 0;
+            if (res.limitReached) limitReached = true;
+          } else {
+            errors.push((res && res.error) || 'Cloud save failed');
+            if (res && res.code === 'FREE_ITEM_LIMIT') limitReached = true;
+          }
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      if (lastBoard && lastBoard.slug && lastBoard.slug !== ((state.settings.cloud || {}).boardSlug || '')) {
+        saveSettings(function (s) { s.cloud = cloud.normalizeConfig(Object.assign({}, s.cloud || {}, { boardSlug: lastBoard.slug })); });
+      }
+      if (totalSaved > 0) {
+        toast('☁️ Saved ' + totalSaved + ' to Creative Archive' + (last && last.shareUrl ? ' · share link ready' : ''));
+        setCloudStatus('✓ Saved ' + totalSaved + ' ad(s) to Cloud Archive' + (last && last.shareUrl ? ' · ' + last.shareUrl : ''), 'ok');
+      }
+      if (limitReached) {
+        toast('Free board full (10 items) — unlock Cloud for unlimited saves');
+        setCloudStatus('Free board limit reached (10 items). Paste a Cloud license key above to unlock unlimited saves.', 'warn');
+      } else if (errors.length && totalSaved === 0) {
+        toast('Cloud save failed: ' + errors[0]);
+        setCloudStatus('✗ ' + errors[0], 'err');
+      }
+      if (state.activeTab === 'settings') renderCloudSettings();
+      return { ok: totalSaved > 0, savedCount: totalSaved, limitReached: limitReached, error: errors[0] || null, shareUrl: last && last.shareUrl || null };
+    });
+  }
+
   // ---------------------------------------------------------- settings -----
   function renderSettings() {
     var pro = isPro();
@@ -506,6 +657,7 @@
     $('setMyProduct').value = s.myProduct || '';
     $('setLanguage').value = s.language || '';
     $('verText').textContent = (chrome.runtime.getManifest && chrome.runtime.getManifest().version) || '1.0.0';
+    renderCloudSettings();
   }
 
   function saveSettings(mutator) {
@@ -613,6 +765,10 @@
       if (act === 'copy') copyText(ad.copyText, 'Ad copy copied');
       else if (act === 'download') downloadAdMedia(ad);
       else if (act === 'remove') removeSwipe(id);
+      else if (act === 'cloud') {
+        if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+        cloudSaveItems([ad]).then(function () { if (btn) { btn.disabled = false; btn.textContent = '☁️ Cloud'; } });
+      }
       else if (act === 'analyze') {
         state.currentAdId = String(id);
         location.hash = '#analyze=' + encodeURIComponent(id);
@@ -709,6 +865,17 @@
         s.language = $('setLanguage').value || '';
       }).then(function () { toast('Defaults saved'); });
     });
+
+    $('cloudSaveAllBtn').addEventListener('click', function () {
+      if (!state.swipe.length) { toast('No saved ads to send'); return; }
+      var btn = $('cloudSaveAllBtn');
+      btn.disabled = true; btn.textContent = 'Saving ' + state.swipe.length + '…';
+      cloudSaveItems(state.swipe).then(function () { btn.disabled = false; btn.textContent = '☁️ Save to Cloud Archive'; });
+    });
+    $('cloudSaveSettingsBtn').addEventListener('click', saveCloudSettingsFromInputs);
+    $('cloudCreateBoardBtn').addEventListener('click', createCloudBoard);
+    $('cloudTestBtn').addEventListener('click', testCloudConnection);
+    $('cloudDisconnectBtn').addEventListener('click', disconnectCloud);
 
     $('exportCsv').addEventListener('click', exportCSV);
     $('exportJson').addEventListener('click', exportJSON);
