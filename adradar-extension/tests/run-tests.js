@@ -664,6 +664,48 @@ test('cloud.makeClientId format', function () {
   assert(id.length > 20);
 });
 
+// ============================================================ landing page ==
+function readWebPublic(name) {
+  var fs = require('fs');
+  var path = require('path');
+  var candidates = [
+    path.join(__dirname, '..', 'web', 'public', name),
+    path.join(__dirname, '..', '..', 'web', 'public', name)
+  ];
+  for (var i = 0; i < candidates.length; i++) {
+    if (fs.existsSync(candidates[i])) return fs.readFileSync(candidates[i], 'utf8');
+  }
+  throw new Error('web/public/' + name + ' not found');
+}
+test('web landing: conversion banner + CTAs', function () {
+  var html = readWebPublic('index.html');
+  var app = readWebPublic('app.js');
+  assert(html.indexOf('id="topPromoBanner"') > -1);
+  assert(html.indexOf('30-day money-back guarantee') > -1);
+  assert(html.indexOf('No API/server markup') > -1);
+  assert(html.indexOf('https://lovelife465.gumroad.com/l/adradar-pro') > -1);
+  assert(html.indexOf('https://lovelife465.gumroad.com/l/creative-archive-cloud') > -1);
+  assert(html.indexOf('https://microsoftedge.microsoft.com/addons/detail/lobkomcjjhbhjjinpobodhjaaecbnncd') > -1);
+  assert(html.indexOf('https://creative-archive.my99lover.workers.dev/') > -1);
+  assert(html.indexOf('https://tuberadar.my99lover.workers.dev/') > -1);
+  assert(html.indexOf('data-dismiss-promo') > -1);
+  assert(app.indexOf('Unified Cloud') > -1);
+  assert(app.indexOf('no API markup') > -1);
+  assert(app.indexOf('creative-archive-cloud') > -1);
+});
+test('web landing: 1-click live demo + 10s reel', function () {
+  var html = readWebPublic('index.html');
+  var app = readWebPublic('app.js');
+  assert(html.indexOf('id="liveDemoBtn"') > -1);
+  assert(html.indexOf('id="demoStage"') > -1);
+  assert(html.indexOf('id="demoReel"') > -1);
+  assert(html.indexOf('/img/demo-10s.webp') > -1);
+  assert(html.indexOf('data-step="4"') > -1);
+  assert(app.indexOf('function runLiveDemo()') > -1);
+  assert(app.indexOf('DEMO_RESULT') > -1);
+  assert(app.indexOf('LIVE DEMO — sample output') > -1);
+});
+
 // ================================================================= summary ==
 var total = passed + failed.length;
 console.log('AdRadar tests: ' + passed + '/' + total + ' passed');

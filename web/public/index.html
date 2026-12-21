@@ -45,6 +45,15 @@
 </head>
 <body>
 <header class="nav">
+  <div class="promo-banner" id="topPromoBanner" role="region" aria-label="Upgrade offer">
+    <div class="promo-inner">
+      <span class="promo-tag">EDGE30 · D-1</span>
+      <p class="promo-text"><span class="promo-full"><b>EDGE30 30% off ends tomorrow — Dec 22, 15:45 KST:</b> AdRadar Pro <s>$29</s> <b>$20.30 one-time</b> puts the BYOK AI hook analyzer, 1-click MP4 downloads, 14d+/30d+ winner badges &amp; brand snapshots inside every Meta Ad Library card. No API/server markup · EDGE30 auto-applied at checkout · 30-day money-back guarantee. (Foreplay is $59/mo.)</span><span class="promo-short">EDGE30 until Dec 22 15:45 KST: Pro <s>$29</s> <b>$20.30</b> · Cloud $13.30/mo · 30-day money-back</span></p>
+      <a class="btn primary promo-cta" href="https://lovelife465.gumroad.com/l/adradar-pro?wanted=true" target="_blank" rel="noopener">Get Pro — $20.30 ↗</a>
+      <a class="promo-link" href="https://lovelife465.gumroad.com/l/creative-archive-cloud?wanted=true" target="_blank" rel="noopener">or Cloud $13.30/mo ↗</a>
+      <button class="promo-x" type="button" data-dismiss-promo aria-label="Dismiss banner">×</button>
+    </div>
+  </div>
   <div class="nav-inner">
     <a class="brand" href="#top">
       <img src="/img/icon48.png" alt="AdRadar" width="30" height="30">
@@ -52,14 +61,16 @@
       <span class="brand-sub">Meta Ad Library Spy</span>
     </a>
     <nav class="nav-links">
+      <a href="#demoReel">10s Demo</a>
       <a href="#analyzer">Free Analyzer</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#install">Install</a>
       <a href="https://microsoftedge.microsoft.com/addons/detail/lobkomcjjhbhjjinpobodhjaaecbnncd" target="_blank" rel="noopener">Edge Add-on ↗</a>
+      <a href="https://creative-archive.my99lover.workers.dev/" target="_blank" rel="noopener">Creative Archive ↗</a>
       <a href="https://github.com/my99lover-design/adradar-meta-ad-spy" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
-    <a class="btn primary" href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Get Pro — $29</a>
+    <a class="btn primary" href="https://lovelife465.gumroad.com/l/adradar-pro?wanted=true" target="_blank" rel="noopener">Get Pro — $20.30</a>
   </div>
 </header>
 
@@ -71,14 +82,29 @@
       <h1>Spy on your competitors' Meta ads — <span class="grad">without the $59/mo price tag.</span></h1>
       <p class="lead">AdRadar is a browser extension for the Meta Ad Library plus a free BYOK AI hook analyzer. <b>Download any ad in 1 click</b>, spot ads running <b>14+ / 30+ days</b>, keep a <b>local swipe file</b>, and turn winning copy into <b>3 ready-to-shoot scripts</b> with your own OpenAI, Claude or Gemini key.</p>
       <div class="cta-row">
-        <a class="btn primary big" href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Get AdRadar Pro — $29 one-time ↗</a>
+        <button class="btn primary big" id="liveDemoBtn" type="button">▶ 1-Click Live Demo — 10 sec</button>
+        <a class="btn big" href="https://lovelife465.gumroad.com/l/adradar-pro?wanted=true" target="_blank" rel="noopener">Get AdRadar Pro — $20.30 with EDGE30 ↗</a>
         <a class="btn big" href="https://microsoftedge.microsoft.com/addons/detail/lobkomcjjhbhjjinpobodhjaaecbnncd" target="_blank" rel="noopener">Install free on Microsoft Edge ↗</a>
         <a class="btn big" href="#analyzer">Try the free analyzer ↓</a>
       </div>
-      <div class="trust">✓ No login &nbsp; ✓ 100% local-first &nbsp; ✓ Free core features &nbsp; ✓ 30-day money-back guarantee</div>
+      <div class="trust">✓ No login &nbsp; ✓ 100% local-first &nbsp; ✓ Free core features &nbsp; ✓ 30-day money-back guarantee &nbsp; ✓ ▶ <a href="#demoReel">Watch the 10-second demo</a></div>
     </div>
     <div class="hero-visual">
       <img src="/img/screenshot-1-adlibrary.png" alt="AdRadar inside the Meta Ad Library — download buttons and Winner badges on ad cards" width="1280" height="800">
+    </div>
+  </section>
+
+  <!-- 10-second demo reel -->
+  <section id="demoReel" class="section demo-reel-section">
+    <div class="section-head">
+      <span class="kicker">10-second demo · recorded from this live page</span>
+      <h2>Watch the 1-click live demo</h2>
+      <p class="lead">One click loads the sample ad and fills the result panel with a full hook, core angles, CTA and 3 script variations — no login, no API key. Then run any ad live with your own key below.</p>
+      <p><a class="btn primary" href="#analyzer" id="demoReelPlayBtn">▶ Try the 1-click live demo</a></p>
+    </div>
+    <div class="demo-reel-frame">
+      <img src="/img/demo-10s.webp" alt="AdRadar 10-second live demo: sample ad loads and the hook, angles, CTA and 3 scripts appear in the free analyzer" width="1280" height="800" loading="lazy">
+      <div class="demo-reel-bar"><span>▶ 10s demo</span><span>1-click sample → hook · angles · CTA · 3 scripts</span></div>
     </div>
   </section>
 
@@ -88,6 +114,21 @@
       <span class="kicker">Free web tool · BYOK</span>
       <h2>Free AI Ad Hook &amp; Script Analyzer</h2>
       <p class="lead">No account, no license, no AdRadar server. Paste a competitor ad (or a landing page URL) and use your own <b>OpenAI / Claude / Gemini</b> API key. The request goes straight from your browser to the provider you pick.</p>
+    </div>
+
+    <div id="demoStage" class="demo-stage" hidden aria-live="polite">
+      <div class="demo-stage-head">
+        <span class="demo-live">● LIVE DEMO</span>
+        <span class="demo-step-text" id="demoStepText">Step 1 / 4 — loading sample ad…</span>
+        <span class="demo-timer"><span id="demoTimer">10</span>s</span>
+      </div>
+      <div class="demo-progress"><span id="demoBar"></span></div>
+      <ol class="demo-steps" id="demoSteps">
+        <li data-step="1">1 · Sample ad</li>
+        <li data-step="2">2 · Hook</li>
+        <li data-step="3">3 · Angles + CTA</li>
+        <li data-step="4">4 · 3 scripts</li>
+      </ol>
     </div>
 
     <div class="analyzer">
@@ -241,7 +282,7 @@
       <div class="price-card pro">
         <div class="badge-top">ONE-TIME · BEST VALUE</div>
         <div class="price-name">AdRadar Pro</div>
-        <div class="price-amount">$29 <span>one-time</span></div>
+        <div class="price-amount"><s>$29</s> $20.30 <span>one-time · with EDGE30</span></div>
         <ul>
           <li><b>Everything in Free</b></li>
           <li><b>BYOK AI Hook &amp; Script Analyzer</b> inside the extension — OpenAI, Claude or Gemini with your own key</li>
@@ -249,9 +290,14 @@
           <li>Lifetime license, no subscription</li>
           <li><b>30-day money-back guarantee</b></li>
         </ul>
-        <a class="btn primary full" href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Get AdRadar Pro — $29 ↗</a>
-        <p class="muted-small">Secure checkout on Gumroad · license key unlocks Pro in the extension</p>
+        <a class="btn primary full" href="https://lovelife465.gumroad.com/l/adradar-pro?wanted=true" target="_blank" rel="noopener">Get AdRadar Pro — $20.30 ↗</a>
+        <p class="muted-small">EDGE30 30% off ends Dec 22, 15:45 KST — auto-applied at checkout · Secure checkout on Gumroad · license key unlocks Pro in the extension</p>
       </div>
+    </div>
+    <div class="cloud-strip">
+      <div><b>Want an unlimited archive for Meta winners &amp; YouTube outliers?</b> Creative Archive Cloud — <s>$19/mo</s> <b>$13.30/mo</b> with EDGE30 until Dec 22 15:45 KST: unlimited boards &amp; items, one-click ☁️ Cloud saves from AdRadar &amp; TubeRadar, team share links. 30-day money-back guarantee · cancel anytime · no extra API/server fees. <span class="muted-small">(Pro extensions stay one-time $29.)</span></div>
+      <a class="btn" href="https://lovelife465.gumroad.com/l/creative-archive-cloud?wanted=true" target="_blank" rel="noopener">Creative Archive Cloud — $13.30/mo with EDGE30 ↗</a>
+      <a class="btn" href="https://creative-archive.my99lover.workers.dev/" target="_blank" rel="noopener">Browse Creative Archive — free ↗</a>
     </div>
   </section>
 
@@ -310,8 +356,10 @@
     </div>
     <div class="footer-links">
       <a href="#analyzer">Analyzer</a>
-      <a href="https://lovelife465.gumroad.com/l/adradar-pro" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://lovelife465.gumroad.com/l/adradar-pro?wanted=true" target="_blank" rel="noopener">Gumroad</a>
       <a href="https://microsoftedge.microsoft.com/addons/detail/lobkomcjjhbhjjinpobodhjaaecbnncd" target="_blank" rel="noopener">Edge Add-ons</a>
+      <a href="https://creative-archive.my99lover.workers.dev/" target="_blank" rel="noopener">Creative Archive</a>
+      <a href="https://tuberadar.my99lover.workers.dev/" target="_blank" rel="noopener">TubeRadar</a>
       <a href="https://github.com/my99lover-design/adradar-meta-ad-spy" target="_blank" rel="noopener">GitHub</a>
       <a href="/privacy.html">Privacy</a>
     </div>
