@@ -6,8 +6,8 @@ A **local-first** browser extension (Manifest V3) for the [Meta Ad Library](http
 - **Install free on Microsoft Edge**: **[AdRadar on Microsoft Edge Add-ons →](https://microsoftedge.microsoft.com/addons/detail/lobkomcjjhbhjjinpobodhjaaecbnncd)**
 - Works in **Microsoft Edge** (Edge Add-ons store) and **Chrome / Edge** via Developer mode.
 - Free web analyzer (BYOK): **https://adradar.my99lover.workers.dev**
-- Get Pro ($29 one-time → **$20.30** with `EDGE30`, 30% off until Dec 22, 2026 15:45 KST, auto-applied at checkout · 30-day money-back guarantee): **https://lovelife465.gumroad.com/l/adradar-pro?wanted=true**
-- Creative Archive Cloud (optional unified board, $19/mo → **$13.30/mo** with `EDGE30` until Dec 22, 2026 15:45 KST): **https://creative-archive.my99lover.workers.dev** · **https://lovelife465.gumroad.com/l/creative-archive-cloud?wanted=true**
+- Get Pro ($29 one-time · 30-day money-back guarantee): **https://lovelife465.gumroad.com/l/adradar-pro?wanted=true**
+- Creative Archive Cloud (optional unified board, $19/mo · 30-day money-back guarantee): **https://creative-archive.my99lover.workers.dev** · **https://lovelife465.gumroad.com/l/creative-archive-cloud?wanted=true**
 
 ---
 
